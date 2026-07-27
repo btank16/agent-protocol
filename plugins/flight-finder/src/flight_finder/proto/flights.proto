@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package flight_finder;
+
+// Schema for the Google Flights `tfs` URL parameter, recovered by decoding a
+// working request. The whole search is serialized here, base64url-encoded, and
+// passed as ?tfs=<...>.
+//
+// Field numbers are NOT arbitrary — they are Google's. Do not renumber.
+// Fields named unknown_* are constants observed in real requests whose meaning
+// is not established; they are sent verbatim because omitting them changes the
+// response.
+
+message Airport {
+  // Always 1 in observed requests. Likely an "airport vs. city/region" discriminator.
+  int32 kind = 1;
+  // IATA code, e.g. "SFO". City codes such as "NYC" also resolve.
+  string code = 2;
+}
+
+message Leg {
+  // Departure date, YYYY-MM-DD.
+  string date = 2;
+  // Repeated: several origins in ONE request. Google searches the full
+  // origin x destination matrix and returns the best options across it, which
+  // collapses a multi-airport city pair from N*M requests down to one.
+  repeated Airport origin = 13;
+  repeated Airport dest = 14;
+}
+
+message Query {
+  int32 unknown_1 = 1;   // observed: 28
+  int32 unknown_2 = 2;   // observed: 2
+  repeated Leg legs = 3;
+  int32 adults = 8;
+  int32 seat = 9;        // 1=economy 2=premium economy 3=business 4=first
+  int32 unknown_14 = 14; // observed: 1
+  // 1=round-trip 2=one-way 3=multi-city.
+  //
+  // MUST be 2 for this tool. At 1, Google quotes round-trip totals for a
+  // single-leg query and the aria-label reads "round trip total" — every price
+  // is then silently wrong. parse.py asserts on that string.
+  int32 trip = 19;
+}

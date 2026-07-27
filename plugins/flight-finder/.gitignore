@@ -1,0 +1,10 @@
+# Derived artifacts — rebuildable from data/schema.sql and data/airports/*.md.
+# Never track the DB: git stores binaries as a full copy per revision, so a file
+# touched on every search would accumulate history that retention pruning cannot
+# reclaim. It also holds personal travel history.
+var/
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

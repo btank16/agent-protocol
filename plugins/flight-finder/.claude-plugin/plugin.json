@@ -1,0 +1,17 @@
+{
+  "name": "flight-finder",
+  "version": "0.1.0",
+  "description": "Finds flights by searching each date one-way in both directions, stores every result in SQLite, and ranks by fewest stops then shortest travel time under your time constraints.",
+  "author": {
+    "name": "blaketanski"
+  },
+  "keywords": [
+    "flights",
+    "travel",
+    "google-flights",
+    "search"
+  ],
+  "commands": [
+    "./commands/find-flights.md"
+  ]
+}

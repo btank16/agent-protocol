@@ -1,0 +1,13 @@
+{
+  "name": "agent-protocol",
+  "owner": {
+    "name": "blaketanski"
+  },
+  "plugins": [
+    {
+      "name": "flight-finder",
+      "source": "./plugins/flight-finder",
+      "description": "Finds flights by searching each date one-way in both directions, stores every result in SQLite, and ranks by fewest stops then shortest travel time."
+    }
+  ]
+}
