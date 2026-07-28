@@ -1,0 +1,18 @@
+{
+  "name": "format-rules",
+  "version": "0.1.0",
+  "description": "Enforces CLAUDE.md's naming and comment rules with tooling instead of agent memory — an authoring-time hook, a lefthook commit gate, and a CI job that reports the full repo backlog via reviewdog and SARIF without blocking or fixing anything.",
+  "author": {
+    "name": "blaketanski"
+  },
+  "keywords": [
+    "linting",
+    "naming",
+    "comments",
+    "ast-grep",
+    "ci"
+  ],
+  "commands": [
+    "./commands/format-rules-doctor.md"
+  ]
+}
