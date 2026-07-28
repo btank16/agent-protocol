@@ -82,7 +82,7 @@ if has '\.py$'; then
 fi
 
 # C++ — readability-identifier-naming/length. clang-format only; clang-tidy is
-# deferred at the commit gate (§7 in PLAN.md) — .clang-tidy here is for CI and IDEs.
+# deferred at the commit gate (§7 in SPEC.md) — .clang-tidy here is for CI and IDEs.
 if has '\.(cpp|hpp|h|cc|cxx)$' && [ ! -f "$target/.clang-tidy" ]; then
   cp "$plugin_root/templates/.clang-tidy" "$target/.clang-tidy"
   echo "wrote $target/.clang-tidy"

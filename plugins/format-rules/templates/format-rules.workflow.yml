@@ -1,5 +1,5 @@
 # format-rules PR gate — reports the whole repository's backlog against the vendored
-# ast-grep rules and whichever stock linters need project context (D5 in PLAN.md: detekt,
+# ast-grep rules and whichever stock linters need project context (D5 in SPEC.md: detekt,
 # typed ESLint, clippy, clang-tidy). Nothing here blocks a merge and nothing here fixes
 # anything (D6) — every reviewdog call reports the whole repo, unfiltered, and fails
 # nothing, and every linter step ends `|| true` so no exit code gates the job. The ast-grep
@@ -119,7 +119,7 @@ jobs:
             -filter-mode=nofilter -fail-level=none < ruff.rdjson
 
       # C++ — clang-tidy needs compile_commands.json, deferred at the commit gate as
-      # disproportionate for a handful of files (§7 in PLAN.md) but not here. Quietly does
+      # disproportionate for a handful of files (§7 in SPEC.md) but not here. Quietly does
       # nothing if the target repo has no compile_commands.json yet — same degrade-and-stay-
       # quiet posture as the authoring hook when a tool is missing.
       - name: Run clang-tidy

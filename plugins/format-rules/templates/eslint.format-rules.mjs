@@ -1,5 +1,5 @@
 // format-rules — the checks ast-grep can't run without type/scope knowledge (D1, D9 in
-// PLAN.md): a type-checked boolean-property naming rule, plus the short-name and
+// SPEC.md): a type-checked boolean-property naming rule, plus the short-name and
 // abbreviation limits CLAUDE.md's Naming rules 1-2 and 5 need. Needs `projectService`
 // (a full type check), so this belongs at the commit/CI gate, not the per-edit authoring
 // hook (D5). Only registers the `unicorn` plugin — `@typescript-eslint` is expected to

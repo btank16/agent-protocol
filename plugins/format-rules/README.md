@@ -23,7 +23,7 @@ Three rules, each with its own test in `tests/rules/` (`ast-grep test`),
 covering Kotlin, Swift, Rust, C++, TypeScript, Tsx, and Python — one
 `ast-grep` rule block per language. Every rule shipped at `severity: warning`
 until Phase 3 measured its false-positive rate against
-[`arexperience`](../../PLAN.md); see [`VALIDATION.md`](VALIDATION.md) for the
+[`arexperience`](SPEC.md); see [`VALIDATION.md`](VALIDATION.md) for the
 per-rule counts. `boolean-not-assertion-{kotlin,cpp,typescript,tsx}` measured
 a 0% false-positive rate and are now `severity: error`. Every other rule —
 including `boolean-not-assertion-{swift,rust,python}` and all of
@@ -56,7 +56,7 @@ Boolean`, `let ready: Bool`, `bool ready`, `ready: bool`, …) — ast-grep has 
 type checker, so an untyped `val ready = compute()` is invisible to it. That
 gap is closed per-language in Phase 4 by detekt (`BooleanPropertyNaming`) and
 typed ESLint (`naming-convention`); everywhere else it's a known, documented
-hole (see D9 in `PLAN.md`).
+hole (see D9 in `SPEC.md`).
 
 A name passes if it starts with `is`, `has`, `are`, `can`, `should`, `did`,
 `will`, or `was` (camelCase languages) / `is_`, `has_`, `are_`, `can_`,
@@ -80,7 +80,7 @@ code snippets as.
 
 `/format-rules-init` vendors `sgconfig.yml` + `rules/` into `<repo>/.format-rules/`
 (committed, diffable, so CI and every contributor's authoring hook run the
-same rules — D4 in `PLAN.md`), then writes a stock-linter config for each
+same rules — D4 in `SPEC.md`), then writes a stock-linter config for each
 language the repo actually has, then `lefthook.yml`. Each stock config
 enables only what ast-grep can't check without type or scope information
 (D1) and explicitly disables the one rule that would otherwise double-report

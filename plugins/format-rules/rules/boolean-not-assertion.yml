@@ -5,7 +5,7 @@ message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerS
 note: >
   CLAUDE.md Naming rule 2. Only type-annotated declarations are checked (val/var
   $NAME: Boolean) — no type inference is available to ast-grep, so an untyped
-  `val ready = compute()` is invisible to this rule (see D9 in PLAN.md).
+  `val ready = compute()` is invisible to this rule (see D9 in SPEC.md).
 rule:
   all:
     - any:
@@ -26,7 +26,7 @@ severity: warning
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. Only type-annotated declarations are checked
-  (let/var $NAME: Bool) — see D9 in PLAN.md.
+  (let/var $NAME: Bool) — see D9 in SPEC.md.
 rule:
   all:
     - any:
@@ -47,7 +47,7 @@ severity: warning
 message: Name a boolean as the assertion it makes — is_ready, has_frames, muxer_started
 note: >
   CLAUDE.md Naming rule 2, applied to Rust's snake_case convention. Covers
-  annotated `let` bindings and struct fields typed `bool` — see D9 in PLAN.md.
+  annotated `let` bindings and struct fields typed `bool` — see D9 in SPEC.md.
 rule:
   any:
     - all:
@@ -75,7 +75,7 @@ note: >
   CLAUDE.md Naming rule 2. `bool $NAME;` also structurally matches declarations
   with an initializer in this grammar, so the exclusion checks both nesting
   depths (bare `identifier` and initializer-wrapped `init_declarator`) — see
-  D9 in PLAN.md.
+  D9 in SPEC.md.
 rule:
   all:
     - pattern: "bool $NAME;"
@@ -96,7 +96,7 @@ severity: error
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. Covers annotated variables, interface property
-  signatures, and class field definitions typed `boolean` — see D9 in PLAN.md.
+  signatures, and class field definitions typed `boolean` — see D9 in SPEC.md.
 rule:
   any:
     - all:
@@ -140,7 +140,7 @@ message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerS
 note: >
   CLAUDE.md Naming rule 2. Identical shape to boolean-not-assertion-typescript;
   kept as a separate rule because ast-grep resolves .tsx files to the Tsx
-  grammar, not TypeScript — see D9 in PLAN.md.
+  grammar, not TypeScript — see D9 in SPEC.md.
 rule:
   any:
     - all:
@@ -184,7 +184,7 @@ message: Name a boolean as the assertion it makes — is_ready, has_frames, muxe
 note: >
   CLAUDE.md Naming rule 2, applied to Python's snake_case convention. Only
   PEP 526 annotated assignments (`$NAME: bool = $VAL` or bare `$NAME: bool`)
-  are checked — see D9 in PLAN.md.
+  are checked — see D9 in SPEC.md.
 rule:
   all:
     - kind: assignment

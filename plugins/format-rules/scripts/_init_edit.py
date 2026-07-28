@@ -49,7 +49,7 @@ def wire_detekt_gradle(libs_versions_toml, build_gradle_kts, detekt_config_rel):
         )
         block = (
             f"\n// {MARKER}: begin — applies detekt's naming ruleset to every subproject,\n"
-            f"// pointed at the config init vendored into .format-rules/ (D4 in PLAN.md).\n"
+            f"// pointed at the config init vendored into .format-rules/ (D4 in SPEC.md).\n"
             f"subprojects {{\n"
             f'    apply(plugin = "io.gitlab.arturbosch.detekt")\n'
             f"    extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {{\n"

@@ -1,4 +1,4 @@
-# format-rules — detekt closes the gap ast-grep can't (D1, D9 in PLAN.md): a
+# format-rules — detekt closes the gap ast-grep can't (D1, D9 in SPEC.md): a
 # type-checked boolean-property naming rule, plus the scope-aware short-name
 # limits CLAUDE.md's Naming rules 2 and 5 need. Merges over detekt's own
 # defaults — everything not listed here keeps its default setting.
