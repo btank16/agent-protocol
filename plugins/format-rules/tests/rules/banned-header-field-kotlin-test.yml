@@ -1,0 +1,8 @@
+id: banned-header-field-kotlin
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+- "val note = \"Author: not a comment\""
+invalid:
+- "// Author: Jane Doe"
+- "/** Date: 2024-01-01 */"
+- "// Copyright 2024 Example Corp"

@@ -1,0 +1,7 @@
+id: progress-marker-typescript
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+- "const note = \"TODO in a string, not a comment\";"
+invalid:
+- "// FIXME: handle the empty case"
+- "// Phase 1 ships this"

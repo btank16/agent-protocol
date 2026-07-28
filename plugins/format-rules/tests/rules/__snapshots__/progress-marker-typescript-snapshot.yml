@@ -1,0 +1,14 @@
+id: progress-marker-typescript
+snapshots:
+  '// FIXME: handle the empty case':
+    labels:
+    - source: '// FIXME: handle the empty case'
+      style: primary
+      start: 0
+      end: 31
+  // Phase 1 ships this:
+    labels:
+    - source: // Phase 1 ships this
+      style: primary
+      start: 0
+      end: 21

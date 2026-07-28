@@ -1,0 +1,5 @@
+id: banned-header-field-tsx
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+invalid:
+- "// Author: Jane Doe"

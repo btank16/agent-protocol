@@ -11,7 +11,7 @@ report() {
   fi
 }
 
-report "ast-grep"     "sg"           "brew install ast-grep"
+report "ast-grep"     "ast-grep"     "brew install ast-grep"
 report "typos"        "typos"        "brew install typos-cli"
 report "lefthook"     "lefthook"     "brew install lefthook"
 report "ruff"         "ruff"         "brew install ruff"

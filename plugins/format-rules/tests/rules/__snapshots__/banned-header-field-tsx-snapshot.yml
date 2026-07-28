@@ -1,0 +1,8 @@
+id: banned-header-field-tsx
+snapshots:
+  '// Author: Jane Doe':
+    labels:
+    - source: '// Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 19

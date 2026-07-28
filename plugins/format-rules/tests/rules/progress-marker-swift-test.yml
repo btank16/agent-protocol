@@ -1,0 +1,7 @@
+id: progress-marker-swift
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+- "let note = \"TODO in a string, not a comment\""
+invalid:
+- "// FIXME: race condition here"
+- "// Step 3 handles the retry"

@@ -1,0 +1,14 @@
+id: banned-header-field-swift
+snapshots:
+  '/** Version: 1.2.0 */':
+    labels:
+    - source: '/** Version: 1.2.0 */'
+      style: primary
+      start: 0
+      end: 21
+  '// Author: Jane Doe':
+    labels:
+    - source: '// Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 19

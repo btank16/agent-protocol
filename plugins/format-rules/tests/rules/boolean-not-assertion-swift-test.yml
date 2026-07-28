@@ -1,0 +1,8 @@
+id: boolean-not-assertion-swift
+valid:
+- "let isReady: Bool = false"
+- "let hasPts: Bool = true"
+- "let muxerStarted: Bool = false"
+invalid:
+- "let ready: Bool = false"
+- "var busy: Bool"

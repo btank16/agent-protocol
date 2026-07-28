@@ -1,0 +1,199 @@
+id: boolean-not-assertion-kotlin
+language: Kotlin
+severity: warning
+message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
+note: >
+  CLAUDE.md Naming rule 2. Only type-annotated declarations are checked (val/var
+  $NAME: Boolean) — no type inference is available to ast-grep, so an untyped
+  `val ready = compute()` is invisible to this rule (see D9 in PLAN.md).
+rule:
+  all:
+    - any:
+        - pattern: "val $NAME: Boolean = $VAL"
+        - pattern: "var $NAME: Boolean = $VAL"
+        - pattern: "val $NAME: Boolean"
+        - pattern: "var $NAME: Boolean"
+    - not:
+        has:
+          kind: variable_declaration
+          has:
+            kind: simple_identifier
+            regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+---
+id: boolean-not-assertion-swift
+language: Swift
+severity: warning
+message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
+note: >
+  CLAUDE.md Naming rule 2. Only type-annotated declarations are checked
+  (let/var $NAME: Bool) — see D9 in PLAN.md.
+rule:
+  all:
+    - any:
+        - pattern: "let $NAME: Bool = $VAL"
+        - pattern: "var $NAME: Bool = $VAL"
+        - pattern: "let $NAME: Bool"
+        - pattern: "var $NAME: Bool"
+    - not:
+        has:
+          field: name
+          has:
+            kind: simple_identifier
+            regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+---
+id: boolean-not-assertion-rust
+language: Rust
+severity: warning
+message: Name a boolean as the assertion it makes — is_ready, has_frames, muxer_started
+note: >
+  CLAUDE.md Naming rule 2, applied to Rust's snake_case convention. Covers
+  annotated `let` bindings and struct fields typed `bool` — see D9 in PLAN.md.
+rule:
+  any:
+    - all:
+        - pattern: "let $NAME: bool = $VAL;"
+        - not:
+            has:
+              field: pattern
+              regex: '^(is_|has_|are_|can_|should_|did_|will_|was_)[a-z]|^[a-z][a-z_]*(started|stopped|enabled|disabled|completed|finished|loaded|muted|locked|paused|closed|opened)$'
+    - all:
+        - kind: field_declaration
+        - has:
+            field: type
+            kind: primitive_type
+            regex: '^bool$'
+        - not:
+            has:
+              field: name
+              regex: '^(is_|has_|are_|can_|should_|did_|will_|was_)[a-z]|^[a-z][a-z_]*(started|stopped|enabled|disabled|completed|finished|loaded|muted|locked|paused|closed|opened)$'
+---
+id: boolean-not-assertion-cpp
+language: Cpp
+severity: warning
+message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
+note: >
+  CLAUDE.md Naming rule 2. `bool $NAME;` also structurally matches declarations
+  with an initializer in this grammar, so the exclusion checks both nesting
+  depths (bare `identifier` and initializer-wrapped `init_declarator`) — see
+  D9 in PLAN.md.
+rule:
+  all:
+    - pattern: "bool $NAME;"
+    - not:
+        has:
+          field: declarator
+          any:
+            - kind: identifier
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z_]|^[a-z][a-zA-Z_]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+            - has:
+                field: declarator
+                kind: identifier
+                regex: '^(is|has|are|can|should|did|will|was)[A-Z_]|^[a-z][a-zA-Z_]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+---
+id: boolean-not-assertion-typescript
+language: TypeScript
+severity: warning
+message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
+note: >
+  CLAUDE.md Naming rule 2. Covers annotated variables, interface property
+  signatures, and class field definitions typed `boolean` — see D9 in PLAN.md.
+rule:
+  any:
+    - all:
+        - kind: variable_declarator
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+    - all:
+        - kind: property_signature
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+    - all:
+        - kind: public_field_definition
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+---
+id: boolean-not-assertion-tsx
+language: Tsx
+severity: warning
+message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
+note: >
+  CLAUDE.md Naming rule 2. Identical shape to boolean-not-assertion-typescript;
+  kept as a separate rule because ast-grep resolves .tsx files to the Tsx
+  grammar, not TypeScript — see D9 in PLAN.md.
+rule:
+  any:
+    - all:
+        - kind: variable_declarator
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+    - all:
+        - kind: property_signature
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+    - all:
+        - kind: public_field_definition
+        - has:
+            field: type
+            has:
+              kind: predefined_type
+              regex: '^boolean$'
+        - not:
+            has:
+              field: name
+              regex: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+---
+id: boolean-not-assertion-python
+language: Python
+severity: warning
+message: Name a boolean as the assertion it makes — is_ready, has_frames, muxer_started
+note: >
+  CLAUDE.md Naming rule 2, applied to Python's snake_case convention. Only
+  PEP 526 annotated assignments (`$NAME: bool = $VAL` or bare `$NAME: bool`)
+  are checked — see D9 in PLAN.md.
+rule:
+  all:
+    - kind: assignment
+    - has:
+        field: type
+        has:
+          kind: identifier
+          regex: '^bool$'
+    - not:
+        has:
+          field: left
+          regex: '^(is_|has_|are_|can_|should_|did_|will_|was_)[a-z]|^[a-z][a-z_]*(started|stopped|enabled|disabled|completed|finished|loaded|muted|locked|paused|closed|opened)$'

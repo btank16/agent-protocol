@@ -1,0 +1,14 @@
+id: progress-marker-swift
+snapshots:
+  '// FIXME: race condition here':
+    labels:
+    - source: '// FIXME: race condition here'
+      style: primary
+      start: 0
+      end: 29
+  // Step 3 handles the retry:
+    labels:
+    - source: // Step 3 handles the retry
+      style: primary
+      start: 0
+      end: 27

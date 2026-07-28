@@ -1,0 +1,14 @@
+id: banned-header-field-rust
+snapshots:
+  /* Copyright (c) 2024 */:
+    labels:
+    - source: /* Copyright (c) 2024 */
+      style: primary
+      start: 0
+      end: 24
+  '// Author: Jane Doe':
+    labels:
+    - source: '// Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 19

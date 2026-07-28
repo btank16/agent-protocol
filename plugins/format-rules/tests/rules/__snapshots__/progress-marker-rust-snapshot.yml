@@ -1,0 +1,14 @@
+id: progress-marker-rust
+snapshots:
+  /* for now this just retries once */:
+    labels:
+    - source: /* for now this just retries once */
+      style: primary
+      start: 0
+      end: 36
+  '// TBD: pick a backoff strategy':
+    labels:
+    - source: '// TBD: pick a backoff strategy'
+      style: primary
+      start: 0
+      end: 31

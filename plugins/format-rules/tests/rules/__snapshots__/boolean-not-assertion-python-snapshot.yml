@@ -1,0 +1,30 @@
+id: boolean-not-assertion-python
+snapshots:
+  'busy: bool':
+    labels:
+    - source: 'busy: bool'
+      style: primary
+      start: 0
+      end: 10
+    - source: bool
+      style: secondary
+      start: 6
+      end: 10
+    - source: bool
+      style: secondary
+      start: 6
+      end: 10
+  'ready: bool = False':
+    labels:
+    - source: 'ready: bool = False'
+      style: primary
+      start: 0
+      end: 19
+    - source: bool
+      style: secondary
+      start: 7
+      end: 11
+    - source: bool
+      style: secondary
+      start: 7
+      end: 11

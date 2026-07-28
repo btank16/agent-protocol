@@ -1,0 +1,14 @@
+id: boolean-not-assertion-kotlin
+snapshots:
+  'val busy: Boolean':
+    labels:
+    - source: 'val busy: Boolean'
+      style: primary
+      start: 0
+      end: 17
+  'val ready: Boolean = false':
+    labels:
+    - source: 'val ready: Boolean = false'
+      style: primary
+      start: 0
+      end: 26

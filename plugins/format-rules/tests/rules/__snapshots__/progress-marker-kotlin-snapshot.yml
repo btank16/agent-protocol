@@ -1,0 +1,20 @@
+id: progress-marker-kotlin
+snapshots:
+  '/** WIP: not ready yet */':
+    labels:
+    - source: '/** WIP: not ready yet */'
+      style: primary
+      start: 0
+      end: 25
+  // Phase 2 will add caching:
+    labels:
+    - source: // Phase 2 will add caching
+      style: primary
+      start: 0
+      end: 27
+  '// TODO: fix this':
+    labels:
+    - source: '// TODO: fix this'
+      style: primary
+      start: 0
+      end: 17

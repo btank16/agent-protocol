@@ -1,0 +1,8 @@
+id: boolean-not-assertion-typescript
+valid:
+- "const isReady: boolean = false;"
+- "interface Foo { hasFoo: boolean; }"
+- "class Bar { muxerStarted: boolean = false; }"
+invalid:
+- "const ready: boolean = false;"
+- "interface Foo { busy: boolean; }"

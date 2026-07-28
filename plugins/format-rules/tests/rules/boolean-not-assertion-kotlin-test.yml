@@ -1,0 +1,10 @@
+id: boolean-not-assertion-kotlin
+valid:
+- "val isReady: Boolean = false"
+- "val hasPts: Boolean = true"
+- "val muxerStarted: Boolean = false"
+- "val isEmpty: Boolean = true"
+- "val name: String = \"x\""
+invalid:
+- "val ready: Boolean = false"
+- "val busy: Boolean"

@@ -1,0 +1,6 @@
+id: banned-header-field-rust
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+invalid:
+- "// Author: Jane Doe"
+- "/* Copyright (c) 2024 */"

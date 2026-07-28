@@ -1,0 +1,85 @@
+id: banned-header-field-kotlin
+language: Kotlin
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  any:
+    - kind: line_comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+    - kind: multiline_comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-swift
+language: Swift
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  any:
+    - kind: comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+    - kind: multiline_comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-rust
+language: Rust
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  any:
+    - kind: line_comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+    - kind: block_comment
+      regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-cpp
+language: Cpp
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  kind: comment
+  regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-typescript
+language: TypeScript
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  kind: comment
+  regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-tsx
+language: Tsx
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  kind: comment
+  regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'
+---
+id: banned-header-field-python
+language: Python
+severity: warning
+message: >-
+  Drop this from the header — git already holds authorship, dates, versions,
+  and change history
+note: CLAUDE.md File Headers section — never include author, date, version, change log, or filename.
+rule:
+  kind: comment
+  regex: '(Author:|@author|Date:|Version:|Copyright|\(c\)\s*20\d{2}|Change[ -]?[Ll]og|Change History|\b[\w-]+\.(kt|kts|swift|rs|cpp|hpp|h|cc|cxx|ts|tsx|py)\b)'

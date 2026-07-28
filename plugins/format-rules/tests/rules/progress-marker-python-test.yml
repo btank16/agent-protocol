@@ -1,0 +1,7 @@
+id: progress-marker-python
+valid:
+- "# Retries the upload once before giving up on a flaky connection"
+- "note = \"TODO in a string, not a comment\""
+invalid:
+- "# TODO: fix this"
+- "# for now this just retries once"

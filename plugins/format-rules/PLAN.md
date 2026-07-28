@@ -123,7 +123,7 @@ committed and diffable. The hook prefers `<repo>/.format-rules/sgconfig.yml` whe
 falls back to the plugin's bundled copy otherwise — so the plugin works in any repo
 immediately and becomes authoritative-per-repo after init.
 
-**D5. Gate assignment is decided by run cost, not rule importance.** `sg scan`, `ruff` and
+**D5. Gate assignment is decided by run cost, not rule importance.** `ast-grep scan`, `ruff` and
 `typos` are single-binary, no project context, milliseconds — they run on every `Edit`.
 `detekt` (Gradle daemon), `clang-tidy` (`compile_commands.json`), typed ESLint
 (`projectService`) and `clippy` (crate build) cannot, and are not asked to.
@@ -178,7 +178,7 @@ otherwise without evidence.
 - Supports all six target languages: Kotlin, Swift, Rust, Cpp, TypeScript/Tsx, Python.
 - `sgconfig.yml` keys: `ruleDirs` (required), `testConfigs`, `utilDirs`, `languageGlobs`,
   `customLanguages`. **All `ruleDirs` paths resolve relative to the `sgconfig.yml` location.**
-- `sg scan -c <path/to/sgconfig.yml>` accepts a config outside the scanned directory.
+- `ast-grep scan -c <path/to/sgconfig.yml>` accepts a config outside the scanned directory.
   `-c` and `-r` (single rule file) are mutually exclusive.
 - Exit code **1 if any rule matches at `error` severity**, otherwise 0.
 - Output: `--json[=pretty|stream|compact]`, `--format github`, `--format sarif`.
@@ -187,7 +187,7 @@ otherwise without evidence.
 - **ast-grep's `regex:` is the Rust `regex` crate — no lookahead, no lookbehind.** Every
   "name must NOT start with X" rule must be inverted with a `not:` clause.
 - One YAML file may hold multiple rules separated by `---`.
-- `testConfigs` in `sgconfig.yml` enables `sg test` for rule unit tests. Use it.
+- `testConfigs` in `sgconfig.yml` enables `ast-grep test` for rule unit tests. Use it.
 
 **Claude Code plugins**
 - Hooks live at `hooks/hooks.json` in the plugin root, or inline in `plugin.json`.
@@ -259,7 +259,7 @@ Append to `.claude-plugin/marketplace.json`:
 `{"name": "format-rules", "source": "./plugins/format-rules", "description": "..."}`
 
 `scripts/doctor.sh` checks each tool and prints present/missing plus a one-line install
-command. Tools: `ast-grep` (`sg`), `typos`, `lefthook`, `ruff`, `biome` or `eslint`,
+command. Tools: `ast-grep`, `typos`, `lefthook`, `ruff`, `biome` or `eslint`,
 `ktfmt`/`ktlint`, `swift-format`, `clang-format`, `rustfmt`, `detekt`. Exit 0 always —
 doctor reports, it does not gate. Model the honest-reporting tone on
 `plugins/readability-remediation/README.md`.
@@ -288,7 +288,7 @@ plugins/format-rules/
     boolean-not-assertion.yml
     banned-header-field.yml
     progress-marker.yml
-  tests/rules/            sg test fixtures, one per rule per language
+  tests/rules/            ast-grep test fixtures, one per rule per language
 ```
 
 Rule conventions: `id` matches the filename; `severity: warning` for all three (D7);
@@ -300,7 +300,7 @@ language, same `id`, separated by `---`. Accepted prefixes: `is`, `has`, `are`, 
 `should`, `did`, `will`, `was`, plus a past-participle form like `muxerStarted` (the
 CLAUDE.md example) — decide how to express that and document the choice in the README.
 
-Sketch — **shape only, not verified; `sg test` is the authority**:
+Sketch — **shape only, not verified; `ast-grep test` is the authority**:
 
 ```yaml
 id: boolean-not-assertion
@@ -332,12 +332,12 @@ including at least one near-miss that must NOT fire (e.g. `isEmpty` passes; a `T
 a string literal rather than a comment must not fire).
 
 **Acceptance criteria**
-1. `cd plugins/format-rules && sg test` passes with zero failures.
+1. `cd plugins/format-rules && ast-grep test` passes with zero failures.
 2. Every rule has at least one positive and one negative test case in all six languages —
    36 cases minimum. Verify by count, not by eye.
-3. `sg scan -c plugins/format-rules/sgconfig.yml plugins/format-rules/tests/rules/` reports
+3. `ast-grep scan -c plugins/format-rules/sgconfig.yml plugins/format-rules/tests/rules/` reports
    findings only in files whose name marks them as violating.
-4. `sg scan -c plugins/format-rules/sgconfig.yml <any clean dir>` exits 0.
+4. `ast-grep scan -c plugins/format-rules/sgconfig.yml <any clean dir>` exits 0.
 5. No rule uses `fix:` or `--rewrite` (D3). Verify: `grep -rn "^fix:" plugins/format-rules/rules/`
    returns nothing.
 
@@ -365,7 +365,7 @@ finding in `path:line:col: message` form so reviewdog's errorformat can read it 
 **`scan-file.sh <file>`** — the hook's entry point. In order:
 1. Run the formatter for the extension if installed (auto-fix, silent).
 2. Locate the config: `<git-root>/.format-rules/sgconfig.yml` if it exists, else
-   `${CLAUDE_PLUGIN_ROOT}/sgconfig.yml` (D4). Run `sg scan -c <config> <file> --json`.
+   `${CLAUDE_PLUGIN_ROOT}/sgconfig.yml` (D4). Run `ast-grep scan -c <config> <file> --json`.
 3. Run `header-budget.sh <file>`.
 4. For `.py` only, run `ruff check <file>` — the one stock linter fast enough for this gate (D5).
 
@@ -384,7 +384,7 @@ file type nothing handles.
 2. `echo '{"tool_input":{"file_path":"<violating fixture>"}}' | bash plugins/format-rules/scripts/scan-file.sh`
    prints findings to stderr and exits 2.
 3. The same command on a clean fixture prints nothing and exits 0.
-4. With `sg` renamed out of PATH, the same command still exits 0 and does not error.
+4. With `ast-grep` renamed out of PATH, the same command still exits 0 and does not error.
 5. `hooks/hooks.json` parses as JSON and every `command` path exists relative to the plugin root.
 6. **Live test.** Install the plugin, open a session in `../arexperience`, add
    `val busy: Boolean = false` to a Kotlin file, and confirm the finding reaches the agent
@@ -399,7 +399,7 @@ file type nothing handles.
 
 **Do**
 
-1. `sg scan -c plugins/format-rules/sgconfig.yml ../arexperience --json` plus `header-budget.sh`
+1. `ast-grep scan -c plugins/format-rules/sgconfig.yml ../arexperience --json` plus `header-budget.sh`
    across the same tree.
 2. For each rule, record the hit count. Hand-classify a sample of at least 20 hits per rule
    (or all of them if fewer) as true or false positive.
@@ -420,7 +420,7 @@ in arexperience surfaces `ready`, `available`, `synced`, `busy`, `done`, `signUp
    FP rate, notes.
 2. Every rule at `severity: error` has a measured FP rate of 0 in its sample; every rule with
    any FP is at `warning`.
-3. Re-running `sg test` after tuning still passes.
+3. Re-running `ast-grep test` after tuning still passes.
 4. `README.md` names Swift and Rust as unvalidated, in those words.
 5. arexperience is unmodified: `git -C ../arexperience status --porcelain` is empty.
 
@@ -498,18 +498,18 @@ permissions:
 
 - uses: reviewdog/action-setup@v1
 
-- run: sg scan -c .format-rules/sgconfig.yml --format sarif . > sg.sarif || true
+- run: ast-grep scan -c .format-rules/sgconfig.yml --format sarif . > ast-grep.sarif || true
 
 # authoritative full report — whole repo, no filter, browsable in the Security tab
 - uses: github/codeql-action/upload-sarif@v3
-  with: { sarif_file: sg.sarif }
+  with: { sarif_file: ast-grep.sarif }
 
 # convenience PR view; Checks annotations can land outside the diff
 - run: reviewdog -f=sarif -name=format-rules
-         -reporter=github-pr-check -filter-mode=nofilter -fail-level=none < sg.sarif
+         -reporter=github-pr-check -filter-mode=nofilter -fail-level=none < ast-grep.sarif
 
 # per-rule counts, readable without leaving the run
-- run: sg scan -c .format-rules/sgconfig.yml --json . | <count by rule id> >> $GITHUB_STEP_SUMMARY
+- run: ast-grep scan -c .format-rules/sgconfig.yml --json . | <count by rule id> >> $GITHUB_STEP_SUMMARY
 
 - run: ./gradlew detekt --continue || true
 - run: reviewdog -f=checkstyle -name=detekt -filter-mode=nofilter -fail-level=none
@@ -540,8 +540,8 @@ offer one-click fixes, and this phase fixes nothing (§7).
 3. Every `-fail-level` in the workflow is `none`; no `-reporter=github-pr-review`.
 4. The workflow contains a `github/codeql-action/upload-sarif` step and declares
    `security-events: write`.
-5. `sg scan -c .format-rules/sgconfig.yml --format sarif ../arexperience > sg.sarif` produces
-   SARIF that `python3 -c "import json;json.load(open('sg.sarif'))"` accepts, and the run
+5. `ast-grep scan -c .format-rules/sgconfig.yml --format sarif ../arexperience > ast-grep.sarif` produces
+   SARIF that `python3 -c "import json;json.load(open('ast-grep.sarif'))"` accepts, and the run
    leaves `git -C ../arexperience status --porcelain` empty.
 6. README states plainly that CI reports the entire backlog, blocks nothing, and that no
    agent should remediate it.
@@ -551,10 +551,35 @@ offer one-click fixes, and this phase fixes nothing (§7).
 # Definition of done
 
 - `bash plugins/format-rules/scripts/doctor.sh` reports the full toolchain.
-- `cd plugins/format-rules && sg test` passes.
+- `cd plugins/format-rules && ast-grep test` passes.
 - The live hook test from Phase 2 is reproducible.
 - `VALIDATION.md` carries measured false-positive rates, and Swift/Rust are labelled
   unvalidated.
 - Init produces a working commit gate and CI workflow in a scratch copy of arexperience.
 - `plugins/readability-remediation` and `plugins/flight-finder` are untouched.
 - Nothing in `plugins/format-rules/` violates the rules in `agent-protocol/CLAUDE.md`.
+
+---
+
+# CHANGELOG
+
+**2026-07-28, during Phase 1 — `sg` replaced with `ast-grep` throughout this document.**
+
+Homebrew installed ast-grep 0.45.0 (released 2026-07-23) while building Phase 1. As of
+that release, the `sg` binary is deprecated: it collides with the pre-existing Linux
+`sg` command from `shadow-utils` (run-as-different-group), which ships in the base
+system on many distros, so installing ast-grep was silently overwriting it. `sg` still
+works today — it prints a one-time warning to stderr and behaves identically otherwise —
+but upstream is steering all usage to the canonical `ast-grep` binary name, which ships
+side by side with identical subcommands and flags.
+
+This is a factual correction, not a design change: every `sg` command in this plan
+(`sg scan`, `sg test`, `-c sgconfig.yml`, etc.) was re-verified under `ast-grep` and
+produces identical output, exit codes, and JSON. The one concrete reason this had to be
+fixed rather than left as a style preference: Phase 2's `scan-file.sh` must be silent on
+stderr for a clean file, and `sg`'s deprecation banner would have broken that on every
+invocation. `ast-grep` prints nothing extra.
+
+`doctor.sh` (Phase 0) had the same bug: `report "ast-grep" "sg" ...` displayed the
+name `ast-grep` but actually checked `command -v sg`. Fixed to check `ast-grep`
+directly.

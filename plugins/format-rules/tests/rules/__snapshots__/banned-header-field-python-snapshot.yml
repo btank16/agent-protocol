@@ -1,0 +1,14 @@
+id: banned-header-field-python
+snapshots:
+  '# Author: Jane Doe':
+    labels:
+    - source: '# Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 18
+  '# Copyright (c) 2024':
+    labels:
+    - source: '# Copyright (c) 2024'
+      style: primary
+      start: 0
+      end: 20

@@ -1,0 +1,8 @@
+id: boolean-not-assertion-rust
+valid:
+- "let is_ready: bool = false;"
+- "struct Foo { has_pts: bool }"
+- "struct Foo { muxer_started: bool }"
+invalid:
+- "let ready: bool = false;"
+- "struct Foo { busy: bool }"

@@ -1,0 +1,5 @@
+id: progress-marker-tsx
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+invalid:
+- "// TODO: handle loading state"

@@ -1,0 +1,14 @@
+id: boolean-not-assertion-cpp
+snapshots:
+  bool busy;:
+    labels:
+    - source: bool busy;
+      style: primary
+      start: 0
+      end: 10
+  bool ready = false;:
+    labels:
+    - source: bool ready = false;
+      style: primary
+      start: 0
+      end: 19

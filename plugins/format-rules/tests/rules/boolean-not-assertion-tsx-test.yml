@@ -1,0 +1,7 @@
+id: boolean-not-assertion-tsx
+valid:
+- "const isReady: boolean = false;"
+- "interface Foo { hasFoo: boolean; }"
+invalid:
+- "const ready: boolean = false;"
+- "interface Foo { busy: boolean; }"

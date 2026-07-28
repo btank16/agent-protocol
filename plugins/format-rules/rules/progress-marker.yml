@@ -1,0 +1,71 @@
+id: progress-marker-kotlin
+language: Kotlin
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  any:
+    - kind: line_comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+    - kind: multiline_comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-swift
+language: Swift
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  any:
+    - kind: comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+    - kind: multiline_comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-rust
+language: Rust
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  any:
+    - kind: line_comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+    - kind: block_comment
+      regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-cpp
+language: Cpp
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  kind: comment
+  regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-typescript
+language: TypeScript
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  kind: comment
+  regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-tsx
+language: Tsx
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  kind: comment
+  regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'
+---
+id: progress-marker-python
+language: Python
+severity: warning
+message: Remove progress markers and session narrative once the code is done — they belong in the commit message
+note: CLAUDE.md Comments for agents rule 1.
+rule:
+  kind: comment
+  regex: '(Phase\s+\d+|Step\s+\d+|\bWIP\b|\bTODO\b|\bFIXME\b|\bTBD\b|for now)'

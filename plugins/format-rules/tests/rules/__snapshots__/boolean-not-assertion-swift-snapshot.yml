@@ -1,0 +1,14 @@
+id: boolean-not-assertion-swift
+snapshots:
+  'let ready: Bool = false':
+    labels:
+    - source: 'let ready: Bool = false'
+      style: primary
+      start: 0
+      end: 23
+  'var busy: Bool':
+    labels:
+    - source: 'var busy: Bool'
+      style: primary
+      start: 0
+      end: 14

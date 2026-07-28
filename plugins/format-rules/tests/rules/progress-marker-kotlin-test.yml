@@ -1,0 +1,8 @@
+id: progress-marker-kotlin
+valid:
+- "// Retries the upload once before giving up on a flaky connection"
+- "val note = \"TODO in a string, not a comment\""
+invalid:
+- "// TODO: fix this"
+- "// Phase 2 will add caching"
+- "/** WIP: not ready yet */"

@@ -1,0 +1,8 @@
+id: boolean-not-assertion-python
+valid:
+- "is_ready: bool = False"
+- "has_pts: bool"
+- "muxer_started: bool = False"
+invalid:
+- "ready: bool = False"
+- "busy: bool"

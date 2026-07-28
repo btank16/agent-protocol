@@ -1,0 +1,8 @@
+id: progress-marker-tsx
+snapshots:
+  '// TODO: handle loading state':
+    labels:
+    - source: '// TODO: handle loading state'
+      style: primary
+      start: 0
+      end: 29

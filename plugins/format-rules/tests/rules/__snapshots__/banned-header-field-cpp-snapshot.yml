@@ -1,0 +1,14 @@
+id: banned-header-field-cpp
+snapshots:
+  // @author Jane Doe:
+    labels:
+    - source: // @author Jane Doe
+      style: primary
+      start: 0
+      end: 19
+  '// Change Log: initial version':
+    labels:
+    - source: '// Change Log: initial version'
+      style: primary
+      start: 0
+      end: 30

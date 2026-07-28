@@ -1,0 +1,30 @@
+id: boolean-not-assertion-typescript
+snapshots:
+  'const ready: boolean = false;':
+    labels:
+    - source: 'ready: boolean = false'
+      style: primary
+      start: 6
+      end: 28
+    - source: boolean
+      style: secondary
+      start: 13
+      end: 20
+    - source: boolean
+      style: secondary
+      start: 13
+      end: 20
+  'interface Foo { busy: boolean; }':
+    labels:
+    - source: 'busy: boolean'
+      style: primary
+      start: 16
+      end: 29
+    - source: boolean
+      style: secondary
+      start: 22
+      end: 29
+    - source: boolean
+      style: secondary
+      start: 22
+      end: 29

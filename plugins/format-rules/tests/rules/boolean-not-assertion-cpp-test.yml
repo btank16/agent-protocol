@@ -1,0 +1,8 @@
+id: boolean-not-assertion-cpp
+valid:
+- "bool isReady = false;"
+- "bool hasFoo;"
+- "bool muxerStarted = false;"
+invalid:
+- "bool ready = false;"
+- "bool busy;"

@@ -1,0 +1,14 @@
+id: banned-header-field-typescript
+snapshots:
+  '// Author: Jane Doe':
+    labels:
+    - source: '// Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 19
+  '// Version: 1.0.0':
+    labels:
+    - source: '// Version: 1.0.0'
+      style: primary
+      start: 0
+      end: 17

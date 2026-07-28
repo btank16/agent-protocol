@@ -1,0 +1,20 @@
+id: banned-header-field-kotlin
+snapshots:
+  '/** Date: 2024-01-01 */':
+    labels:
+    - source: '/** Date: 2024-01-01 */'
+      style: primary
+      start: 0
+      end: 23
+  '// Author: Jane Doe':
+    labels:
+    - source: '// Author: Jane Doe'
+      style: primary
+      start: 0
+      end: 19
+  // Copyright 2024 Example Corp:
+    labels:
+    - source: // Copyright 2024 Example Corp
+      style: primary
+      start: 0
+      end: 30
