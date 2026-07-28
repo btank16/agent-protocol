@@ -109,5 +109,13 @@ fi
 cp "$plugin_root/templates/lefthook.yml" "$target/lefthook.yml"
 echo "wrote $target/lefthook.yml"
 
+# PR gate — the whole-repo, nothing-blocks report (D6). Always written; it's
+# format-rules-owned, not hand-edited.
+workflows_dir="$target/.github/workflows"
+[ -d "$workflows_dir" ] || echo "no $target/.github/workflows — creating it"
+mkdir -p "$workflows_dir"
+cp "$plugin_root/templates/format-rules.workflow.yml" "$workflows_dir/format-rules.yml"
+echo "wrote $workflows_dir/format-rules.yml"
+
 echo
 echo "Run 'lefthook install' in $target to activate the commit gate."

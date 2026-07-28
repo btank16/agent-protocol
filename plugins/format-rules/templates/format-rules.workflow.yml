@@ -1,0 +1,168 @@
+# format-rules PR gate — reports the whole repository's backlog against the vendored
+# ast-grep rules and whichever stock linters need project context (D5 in PLAN.md: detekt,
+# typed ESLint, clippy, clang-tidy). Nothing here blocks a merge and nothing here fixes
+# anything (D6) — every reviewdog call reports the whole repo, unfiltered, and fails
+# nothing, and every linter step ends `|| true` so no exit code gates the job. The ast-grep
+# SARIF upload
+# to code scanning is the authoritative full report; reviewdog's github-pr-check
+# annotations are a convenience view that GitHub truncates past a per-run cap.
+name: format-rules
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  checks: write
+  security-events: write
+
+jobs:
+  format-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: reviewdog/action-setup@v1
+        with:
+          reviewdog_version: latest
+
+      - name: Install ast-grep
+        run: npm install -g @ast-grep/cli
+
+      # authoritative full report — whole repo, no diff filter, browsable in the Security tab
+      - name: ast-grep scan (SARIF)
+        run: ast-grep scan -c .format-rules/sgconfig.yml --format sarif . > ast-grep.sarif || true
+
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ast-grep.sarif
+
+      # convenience PR view; Checks annotations can land outside the diff, unlike a review comment
+      - name: Report ast-grep findings
+        run: |
+          reviewdog -f=sarif -name=format-rules -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < ast-grep.sarif
+
+      # per-rule counts, readable without leaving the run
+      - name: Summarize ast-grep findings by rule
+        run: |
+          {
+            echo "### format-rules — ast-grep findings by rule"
+            echo '```'
+            ast-grep scan -c .format-rules/sgconfig.yml --json . 2>/dev/null \
+              | jq -r '.[].ruleId' | sort | uniq -c | sort -rn
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Kotlin — detekt needs a Gradle build, so it runs here rather than the commit gate (D5).
+      - name: Set up JDK
+        if: hashFiles('**/libs.versions.toml') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run detekt
+        if: hashFiles('**/libs.versions.toml') != ''
+        run: |
+          gradlew_path="$(find . -maxdepth 3 -name gradlew | head -1)"
+          if [ -n "$gradlew_path" ]; then
+            (cd "$(dirname "$gradlew_path")" && ./gradlew detekt --continue) || true
+          fi
+
+      - name: Report detekt findings
+        if: hashFiles('**/libs.versions.toml') != ''
+        run: |
+          find . -path '*/build/reports/detekt/detekt.xml' | while IFS= read -r report; do
+            reviewdog -f=checkstyle -name=detekt -reporter=github-pr-check \
+              -filter-mode=nofilter -fail-level=none < "$report" || true
+          done
+
+      # TypeScript — @typescript-eslint/naming-convention needs projectService (a full type
+      # check), so it runs here rather than the commit gate (D5).
+      - name: Run ESLint
+        if: hashFiles('**/eslint.config.mjs') != ''
+        run: |
+          eslint_dir="$(dirname "$(find . -maxdepth 3 -name eslint.config.mjs | head -1)")"
+          (cd "$eslint_dir" \
+            && npm install --no-save eslint-formatter-rdjson \
+            && npx eslint --format rdjson . > "$GITHUB_WORKSPACE/eslint.rdjson") || true
+
+      - name: Report ESLint findings
+        if: hashFiles('**/eslint.config.mjs') != ''
+        run: |
+          reviewdog -f=rdjson -name=eslint -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < eslint.rdjson
+
+      # Python — N/ERA001/D need no build, but ruff still runs in CI over the whole repo
+      # rather than just staged files, matching every other language's PR-gate scope.
+      - name: Set up Python
+        if: hashFiles('**/*.py') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run ruff
+        if: hashFiles('**/*.py') != ''
+        run: |
+          pip install ruff
+          ruff check --output-format=rdjson . > ruff.rdjson || true
+
+      - name: Report ruff findings
+        if: hashFiles('**/*.py') != ''
+        run: |
+          reviewdog -f=rdjson -name=ruff -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < ruff.rdjson
+
+      # C++ — clang-tidy needs compile_commands.json, deferred at the commit gate as
+      # disproportionate for a handful of files (§7 in PLAN.md) but not here. Quietly does
+      # nothing if the target repo has no compile_commands.json yet — same degrade-and-stay-
+      # quiet posture as the authoring hook when a tool is missing.
+      - name: Run clang-tidy
+        if: hashFiles('**/.clang-tidy') != ''
+        run: |
+          compile_commands="$(find . -maxdepth 4 -name compile_commands.json | head -1)"
+          if [ -n "$compile_commands" ]; then
+            build_dir="$(dirname "$compile_commands")"
+            find . -regex '.*\.\(cpp\|cc\|cxx\)$' -not -path '*/build/*' -print0 \
+              | xargs -0 -r clang-tidy -p "$build_dir" > clang-tidy.out 2>&1 || true
+          else
+            echo "no compile_commands.json found — clang-tidy is deferred until one exists, see README" \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Report clang-tidy findings
+        if: hashFiles('**/.clang-tidy') != '' && hashFiles('clang-tidy.out') != ''
+        run: |
+          reviewdog -efm='%f:%l:%c: %m' -name=clang-tidy -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < clang-tidy.out
+
+      # Swift and Rust ship unvalidated (README) — arexperience has zero files in either
+      # language, so these two blocks were never exercised against real CI output.
+      - name: Run SwiftLint
+        if: hashFiles('**/*.swift') != ''
+        run: |
+          command -v swiftlint >/dev/null 2>&1 \
+            && swiftlint lint --reporter checkstyle > swiftlint.xml || true
+
+      - name: Report SwiftLint findings
+        if: hashFiles('**/*.swift') != '' && hashFiles('swiftlint.xml') != ''
+        run: |
+          reviewdog -f=checkstyle -name=swiftlint -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < swiftlint.xml
+
+      - name: Run clippy
+        if: hashFiles('**/Cargo.toml') != ''
+        run: |
+          cargo install clippy-sarif sarif-fmt --locked || true
+          cargo clippy --message-format=json 2>/dev/null | clippy-sarif > clippy.sarif || true
+
+      - name: Report clippy findings
+        if: hashFiles('**/Cargo.toml') != '' && hashFiles('clippy.sarif') != ''
+        run: |
+          reviewdog -f=sarif -name=clippy -reporter=github-pr-check \
+            -filter-mode=nofilter -fail-level=none < clippy.sarif

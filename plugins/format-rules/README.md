@@ -113,15 +113,46 @@ needs to be run once per clone to activate it — init only writes the config.
 `/format-rules-update` re-syncs `.format-rules/sgconfig.yml` and
 `.format-rules/rules/` from the plugin's current copy, showing the diff
 before writing and writing nothing when there isn't one. It does not touch
-the stock-linter templates or `lefthook.yml` — re-run `/format-rules-init`
-for those.
+the stock-linter templates, `lefthook.yml`, or the CI workflow — re-run
+`/format-rules-init` for those.
+
+## Setting up a repo's PR gate
+
+`/format-rules-init` also writes `.github/workflows/format-rules.yml` —
+creating `.github/workflows/` if the repo doesn't have one yet. It runs
+ast-grep against the whole repository plus whichever of detekt, typed
+ESLint, ruff, clang-tidy, SwiftLint and clippy apply to the languages
+present, and reports every finding through two channels that, unlike a PR
+review comment, aren't restricted to lines inside the diff:
+
+- The ast-grep findings, as SARIF, uploaded to GitHub code scanning
+  (`github/codeql-action/upload-sarif`) — the complete, browsable backlog,
+  since GitHub truncates how many Checks annotations a run can show.
+- Every tool's findings as `github-pr-check` annotations via reviewdog, for
+  a convenience view without leaving the PR.
+
+**Nothing here blocks a merge, and nothing here fixes anything.** Every
+reviewdog call runs `-filter-mode=nofilter -fail-level=none`, every linter
+step ends `|| true`, and no agent should treat a CI finding as something to
+go fix — this plugin is prevention for new code, not remediation of the
+backlog it surfaces. That's a separate decision, made with the counts this
+job produces, using `readability-remediation`.
+
+Two gaps, both surfaced rather than hidden:
+
+- **clang-tidy needs `compile_commands.json`.** It's deferred at the commit
+  gate as disproportionate for a handful of files, and in CI it quietly
+  does nothing and says so in the job summary until the target repo has one
+  — see `.clang-tidy` in the table above for what it checks once it does.
+- **SwiftLint and clippy ship unvalidated**, same as their ast-grep rules —
+  no CI run has ever exercised either step against real findings.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/format-rules-doctor` | Which enforcement tools are installed, and what to install for the rest |
-| `/format-rules-init` | Vendor the ast-grep rules and set up a repo's commit gate |
+| `/format-rules-init` | Vendor the ast-grep rules and set up a repo's commit and PR gates |
 | `/format-rules-update` | Re-sync a repo's vendored ast-grep rules from the plugin |
 
 ## Install
