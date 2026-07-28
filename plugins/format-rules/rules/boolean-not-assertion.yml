@@ -1,6 +1,6 @@
 id: boolean-not-assertion-kotlin
 language: Kotlin
-severity: warning
+severity: error
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. Only type-annotated declarations are checked (val/var
@@ -69,7 +69,7 @@ rule:
 ---
 id: boolean-not-assertion-cpp
 language: Cpp
-severity: warning
+severity: error
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. `bool $NAME;` also structurally matches declarations
@@ -92,7 +92,7 @@ rule:
 ---
 id: boolean-not-assertion-typescript
 language: TypeScript
-severity: warning
+severity: error
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. Covers annotated variables, interface property
@@ -135,7 +135,7 @@ rule:
 ---
 id: boolean-not-assertion-tsx
 language: Tsx
-severity: warning
+severity: error
 message: Name a boolean as the assertion it makes — isReady, hasFrames, muxerStarted
 note: >
   CLAUDE.md Naming rule 2. Identical shape to boolean-not-assertion-typescript;

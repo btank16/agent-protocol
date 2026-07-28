@@ -19,16 +19,37 @@ it is `readability-remediation`, not this plugin.
 
 ## The ast-grep rules
 
-Three rules, each with its own test in `tests/rules/` (`sg test`), covering
-Kotlin, Swift, Rust, C++, TypeScript, Tsx, and Python — one `ast-grep` rule
-block per language, all at `severity: warning` until Phase 3 measures their
-false-positive rate on real code.
+Three rules, each with its own test in `tests/rules/` (`ast-grep test`),
+covering Kotlin, Swift, Rust, C++, TypeScript, Tsx, and Python — one
+`ast-grep` rule block per language. Every rule shipped at `severity: warning`
+until Phase 3 measured its false-positive rate against
+[`arexperience`](../../PLAN.md); see [`VALIDATION.md`](VALIDATION.md) for the
+per-rule counts. `boolean-not-assertion-{kotlin,cpp,typescript,tsx}` measured
+a 0% false-positive rate and are now `severity: error`. Every other rule —
+including `boolean-not-assertion-{swift,rust,python}` and all of
+`banned-header-field` and `progress-marker` — stays `warning`, either because
+sampling found real false positives or because there wasn't enough evidence
+(too few hits, or no matching files) to promote it.
+
+**Swift and Rust rules ship unvalidated.** `arexperience` has zero Swift and
+zero Rust files, so those language blocks were never exercised against real
+code — their only coverage is the Phase 1 fixtures in `tests/rules/`.
 
 | Rule | Catches |
 |---|---|
 | `boolean-not-assertion` | A type-annotated boolean declaration whose name isn't an assertion |
-| `banned-header-field` | `Author:`, `@author`, `Date:`, `Version:`, `Copyright`, a changelog heading, or a bare filename restatement in a comment |
+| `banned-header-field` | `Author:`, `@author`, `Date:`, `Version:`, `Copyright`, or a changelog heading in a comment |
 | `progress-marker` | `Phase N`, `Step N`, `WIP`, `TODO`, `FIXME`, `TBD`, `for now` in a comment |
+
+`banned-header-field` does **not** check for a comment restating its own
+file's name, even though CLAUDE.md lists "filename" among the banned header
+fields. Phase 3 found that the naive version of that check — matching any
+comment that mentions a filename with a known extension — fired on ordinary
+cross-file references (`// mirrors ui/collapsible.tsx`, `// see Constants.kt`)
+throughout the file, not just in headers: every one of 36 sampled hits was a
+false positive. ast-grep has no way to compare a comment's text against the
+*current* file's own name to tell the two apart, so the check was dropped
+rather than shipped broken. See `VALIDATION.md` for the sample.
 
 `boolean-not-assertion` only sees **type-annotated** declarations (`val ready:
 Boolean`, `let ready: Bool`, `bool ready`, `ready: bool`, …) — ast-grep has no
