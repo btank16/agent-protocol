@@ -13,6 +13,8 @@
     "ci"
   ],
   "commands": [
-    "./commands/format-rules-doctor.md"
+    "./commands/format-rules-doctor.md",
+    "./commands/format-rules-init.md",
+    "./commands/format-rules-update.md"
   ]
 }

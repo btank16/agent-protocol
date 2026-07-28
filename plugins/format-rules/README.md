@@ -76,11 +76,53 @@ ast-grep 0.45 rejects a duplicate `id` across rule configs even when the
 YAML file's `id:` unambiguously select which language to parse its inline
 code snippets as.
 
+## Setting up a repo's commit gate
+
+`/format-rules-init` vendors `sgconfig.yml` + `rules/` into `<repo>/.format-rules/`
+(committed, diffable, so CI and every contributor's authoring hook run the
+same rules — D4 in `PLAN.md`), then writes a stock-linter config for each
+language the repo actually has, then `lefthook.yml`. Each stock config
+enables only what ast-grep can't check without type or scope information
+(D1) and explicitly disables the one rule that would otherwise double-report
+what an ast-grep rule already owns (D2):
+
+| Language | Config | Enables | Disables |
+|---|---|---|---|
+| Kotlin | `.format-rules/detekt.yml`, wired into `build.gradle.kts` | `BooleanPropertyNaming`, `VariableMinLength`, `FunctionMinLength` | `ForbiddenComment` |
+| TypeScript | `.format-rules/eslint.format-rules.mjs`, spread into the repo's flat ESLint config | `@typescript-eslint/naming-convention` (needs `projectService`), `id-length`, `unicorn/prevent-abbreviations` | `no-warning-comments` |
+| Python | `ruff.toml`, one per Python project without its own | ruff `N`, `ERA001`, `D` | `FIX`, `TD` |
+| C++ | `.clang-tidy` | `readability-identifier-naming`, `readability-identifier-length` | — |
+| Swift | `.swiftlint.yml` | `identifier_name` | `todo` |
+| Rust | `clippy.toml` | `min_ident_chars` threshold (the lint itself is allow-by-default; the crate still needs `#![warn(clippy::min_ident_chars)]`) | — |
+
+Every short-name threshold above is the same number: CLAUDE.md's Naming rule
+5 caps plain identifiers at **3 characters**, so each config requires **4**.
+
+C++, Swift and Rust get no boolean-prefix check from their stock linter —
+none of clang-tidy, SwiftLint or clippy has anything like detekt's
+`BooleanPropertyNaming` or typed ESLint's `naming-convention`, so those three
+languages rely on the ast-grep rule's partial, untyped-declaration-only
+coverage (D9) with nothing filling the gap it leaves.
+
+`lefthook.yml` runs formatters (best-effort — a missing formatter binary is
+skipped, same as the authoring hook) and then ast-grep, ruff and typos
+against staged files; those three are the actual gate and are not skipped
+around, so a commit is blocked on a real finding. `lefthook install` still
+needs to be run once per clone to activate it — init only writes the config.
+
+`/format-rules-update` re-syncs `.format-rules/sgconfig.yml` and
+`.format-rules/rules/` from the plugin's current copy, showing the diff
+before writing and writing nothing when there isn't one. It does not touch
+the stock-linter templates or `lefthook.yml` — re-run `/format-rules-init`
+for those.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/format-rules-doctor` | Which enforcement tools are installed, and what to install for the rest |
+| `/format-rules-init` | Vendor the ast-grep rules and set up a repo's commit gate |
+| `/format-rules-update` | Re-sync a repo's vendored ast-grep rules from the plugin |
 
 ## Install
 

@@ -1,0 +1,21 @@
+# format-rules — detekt closes the gap ast-grep can't (D1, D9 in PLAN.md): a
+# type-checked boolean-property naming rule, plus the scope-aware short-name
+# limits CLAUDE.md's Naming rules 2 and 5 need. Merges over detekt's own
+# defaults — everything not listed here keeps its default setting.
+naming:
+  active: true
+  BooleanPropertyNaming:
+    active: true
+    allowedPattern: '^(is|has|are|can|should|did|will|was)[A-Z]|^[a-z][a-zA-Z]*(Started|Stopped|Enabled|Disabled|Completed|Finished|Loaded|Muted|Locked|Paused|Closed|Opened)$'
+  VariableMinLength:
+    active: true
+    minimumVariableNameLength: 4
+  FunctionMinLength:
+    active: true
+    minimumFunctionNameLength: 4
+comments:
+  active: true
+  # ast-grep's progress-marker rule owns comment-text policy (D2) — disabled here so a
+  # TODO/FIXME doesn't get reported twice.
+  ForbiddenComment:
+    active: false

@@ -1,0 +1,14 @@
+# format-rules — identifier_name is the check ast-grep can't run without scope knowledge
+# (D1): CLAUDE.md's Naming rule 5. No boolean-prefix check here — SwiftLint has nothing
+# equivalent to detekt's BooleanPropertyNaming, so Swift booleans get only the ast-grep
+# rule's partial, untyped-declaration coverage (D9).
+opt_in_rules:
+  - identifier_name
+
+identifier_name:
+  min_length: 4
+
+# ast-grep's progress-marker rule owns TODO/FIXME comment-text policy (D2) — disabled here
+# so a marker isn't reported twice.
+disabled_rules:
+  - todo

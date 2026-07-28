@@ -1,0 +1,17 @@
+# format-rules — the checks ast-grep can't run without symbol/scope knowledge (D1):
+# CLAUDE.md's Naming rules 1-2 and 5. No boolean-prefix check here — clang-tidy has no
+# equivalent to detekt's BooleanPropertyNaming or typed ESLint's naming-convention, so
+# C++ booleans get only the ast-grep rule's partial, untyped-declaration coverage (D9).
+Checks: >
+  -*,
+  readability-identifier-naming,
+  readability-identifier-length
+CheckOptions:
+  - key: readability-identifier-length.MinimumVariableNameLength
+    value: '4'
+  - key: readability-identifier-length.MinimumParameterNameLength
+    value: '4'
+  - key: readability-identifier-naming.VariableCase
+    value: camelBack
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack

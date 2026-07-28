@@ -1,0 +1,10 @@
+# format-rules — the ruleset ast-grep can't check without symbol/scope knowledge (D1):
+# N (naming, PEP 8), ERA001 (commented-out code — CLAUDE.md's rule that comments must
+# not duplicate code), D (docstrings, so a docstring gets the same "explain the why, not
+# the what" bar as any other comment).
+[lint]
+select = ["N", "ERA001", "D"]
+
+# ast-grep's progress-marker rule owns TODO/FIXME/WIP comment-text policy (D2) — FIX and TD
+# stay off so a marker isn't reported twice.
+ignore = ["FIX", "TD"]

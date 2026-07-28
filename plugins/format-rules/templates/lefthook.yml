@@ -1,0 +1,43 @@
+# format-rules commit gate — only what's fast enough to run on every commit, single-binary
+# and needing no project context (D5): formatters, then ast-grep, ruff and typos on the
+# staged files. Anything needing a build (detekt, clang-tidy, typed ESLint, clippy) runs in
+# CI instead, over the whole repo — see .github/workflows/format-rules.yml.
+#
+# Formatters degrade silently when their binary is missing, same as the authoring hook —
+# `/format-rules-doctor` is where a missing tool gets reported. ast-grep, ruff and typos are
+# the actual gate and are not guarded the same way: install them to use this commit gate.
+pre-commit:
+  parallel: true
+  commands:
+    format-kotlin:
+      glob: "*.{kt,kts}"
+      run: command -v ktfmt >/dev/null 2>&1 && ktfmt {staged_files} || true
+      stage_fixed: true
+    format-swift:
+      glob: "*.swift"
+      run: command -v swift-format >/dev/null 2>&1 && swift-format -i {staged_files} || true
+      stage_fixed: true
+    format-rust:
+      glob: "*.rs"
+      run: command -v rustfmt >/dev/null 2>&1 && rustfmt {staged_files} || true
+      stage_fixed: true
+    format-cpp:
+      glob: "*.{cpp,hpp,h,cc,cxx}"
+      run: command -v clang-format >/dev/null 2>&1 && clang-format -i {staged_files} || true
+      stage_fixed: true
+    format-ts:
+      glob: "*.{ts,tsx}"
+      run: npx --no-install eslint --fix {staged_files} || true
+      stage_fixed: true
+    format-python:
+      glob: "*.py"
+      run: command -v ruff >/dev/null 2>&1 && ruff format {staged_files} || true
+      stage_fixed: true
+    ast-grep:
+      glob: "*.{kt,kts,swift,rs,cpp,hpp,h,cc,cxx,ts,tsx,py}"
+      run: ast-grep scan -c .format-rules/sgconfig.yml {staged_files}
+    ruff-check:
+      glob: "*.py"
+      run: ruff check {staged_files}
+    typos:
+      run: typos {staged_files}
